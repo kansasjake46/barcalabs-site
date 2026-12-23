@@ -57,7 +57,9 @@
 
   .flow{border:1px solid var(--line); border-radius:5px; padding:22px 24px; margin:0 0 18px}
   .flow h3{margin:0 0 12px}
+  .flow h4{font-size:15px; font-weight:600; margin:24px 0 10px; color:var(--text)}
   .flow p{margin:0 0 12px; font-size:15px}
+  .flow ul{margin:0 0 12px; font-size:15px}
   .flow p:last-child{margin:0}
   .flowmeta{
     display:inline-block; font-size:9.5px; letter-spacing:.14em; text-transform:uppercase;
@@ -105,7 +107,7 @@
 
   <div class="title">
     <h1>Privacy Policy</h1>
-    <p class="dates">Effective 30 August 2026 · Last updated 6 November 2026</p>
+    <p class="dates">Effective 30 August 2026 · Last updated 23 December 2026</p>
   </div>
 
   <main>
@@ -138,6 +140,7 @@
       <li><strong>Training</strong>: what you planned, and what you did.</li>
       <li><strong>Lab results</strong> you enter from blood work.</li>
       <li><strong>Body weight and blood pressure</strong>, over time.</li>
+      <li><strong>The time of your last entry</strong>, so the app can tell whether anything has changed since your last backup.</li>
       <li><strong>Readings the app did not get from you</strong>: heart rate variability, resting heart rate, sleep duration and score, and steps. Where a connected service supplies them, also strain and VO2 max. These come from Apple Health, Health Connect, or a wearable you connect. Note that Apple Health and Health Connect are <em>stores</em>, not devices. What the app reads from them may have come from a watch, a ring, or another app. Weight and blood pressure are never read this way. You enter those yourself.</li>
       <li><strong>Menstrual cycle entries</strong>, your own or a partner's. See below.</li>
       <li><strong>Clocks</strong>: day counts for things you have stopped. See below.</li>
@@ -146,7 +149,7 @@
     </ul>
     <p>All of it is written to an encrypted database on your device. None of it is transmitted to us.
     We operate no server that receives it, and there is no account under which it could be stored.</p>
-    <p>A few things sit outside that database, in your phone's own secure storage: the Keychain on iOS, and keystore-backed encrypted storage on Android. These are the encryption keys, plus a handful of settings and timestamps. For example, whether biometric unlock is on, whether the vault is set up, and when a prompt was last shown. <strong>None of it is health information, and nothing the app stores is unencrypted.</strong></p>
+    <p>A few things sit outside that database, in your phone's own secure storage: the Keychain on iOS, and keystore-backed encrypted storage on Android. These are the encryption keys, plus a handful of settings and timestamps. For example, whether biometric unlock is on, whether the vault is set up, and when a prompt was last shown. If you turn on automatic backup on Android, what it needs is kept here too. It is listed under Backup below. <strong>None of it is health information, and nothing the app stores is unencrypted.</strong></p>
 
     <h3>Cycle tracking</h3>
     <p>The app can track a menstrual cycle on the same timeline as your sleep, training and doses. That way, a week that felt different has some context around it. The cycle can be your own or a partner's, and the two are handled differently.</p>
@@ -167,7 +170,7 @@
 
     <h3>How the encryption works</h3>
     <p>The key that opens the database is made at random on your phone. It is stored only in a locked form, and your PIN is what unlocks it. Biometric unlock, if you turn it on, is a faster way to reach the same key, not a second way in. Supporting key material is held in your phone's secure hardware: the Keychain on iOS, the Keystore on Android. The key never leaves your phone.</p>
-    <p><strong>We have no copy of any of it.</strong> If you lose your phone, we cannot recover your records. If you forget your PIN, we cannot reset it. What you have instead is your recovery code. It opens your vault after a forgotten PIN, and it is the only key to a backup file. This is by design, not an oversight. So save the code somewhere you will still have it in a year, and keep your own copies: a backup, an export, or both.</p>
+    <p><strong>We have no copy of any of it.</strong> If you lose your phone, we cannot recover your records. If you forget your PIN, we cannot reset it. What you have instead is your recovery code. It opens your vault after a forgotten PIN, and it is the only way you can open a backup file. This is by design, not an oversight. So save the code somewhere you will still have it in a year, and keep your own copies: a backup, an export, or both.</p>
     <p>There is a <strong>second and separate reason</strong> to keep your own copy. The database
     engine the app is built on carries a known defect that can, in some circumstances, lose a
     recently saved entry without warning. There is no fixed version available to us yet. It is
@@ -247,14 +250,24 @@
     </div>
 
     <div class="flow">
-      <span class="flowmeta">You start it · encrypted file · no network</span>
+      <span class="flowmeta">You start it, or you turn it on · encrypted file · no network</span>
       <h3>Backup</h3>
-      <p>The app can make a backup file so you can move your vault to a new phone. It is an
-      encrypted copy of the vault itself, and <strong>your recovery code is the only key to
-      it</strong>. We hold no copy of that code and nothing else opens the file. A backup whose code
-      has been lost cannot be opened by anyone, including us.</p>
+      <p>The app can make a backup file so you can move your vault to a new phone. It is an encrypted copy of the vault itself, and <strong>your recovery code is the only way you can open it</strong>. We hold no copy of that code. If you lose the code, you cannot open the backup, and neither can we.</p>
       <p>It contains everything in the vault, including a partner's cycle if you track one. <strong>That is the difference between a backup and an export.</strong> An export leaves a partner's cycle out, because it is made to hand to someone else. A backup is made to hand back to you, on your next phone, so it carries the whole vault.</p>
-      <p>Making and restoring a backup use no network and involve no server of ours. On iPhone, the file goes to your share sheet and you choose where it lands. On Android, you pick a folder, or use the share sheet. Whatever service you send it through has its own policies, not this one. The app keeps no copy of the file and cannot reach one you saved elsewhere. It records one thing: the date of your last backup, so it can show you how old a backup is before you restore it. Restoring asks for your recovery code, then a new PIN. Your old PIN does not come across.</p>
+      <p>Making and restoring a backup use no network and involve no server of ours. On iPhone, the file goes to your share sheet and you choose where it lands. On Android, you pick a folder, or use the share sheet. Whatever service you send it through has its own policies, not this one. When you make a backup by hand, the app keeps no copy of the file and cannot reach one you saved elsewhere. It records the date of your last backup made by hand, so it can show you how old a backup is before you restore it. Restoring asks for your recovery code, then a new PIN. Your old PIN does not come across.</p>
+      <h4>Automatic backup (Android only)</h4>
+      <p>On Android you can turn on automatic backup. It is off until you turn it on, by entering your recovery code and picking a folder. iPhone does not have it.</p>
+      <p>While it is on:</p>
+      <ul>
+        <li><strong>When it runs.</strong> When you leave the app or come back to it with the vault unlocked. At most once a day, and only if you have logged something since the last backup. Never while the app is closed.</li>
+        <li><strong>What it writes.</strong> One encrypted backup file to the folder you picked. It opens like any other backup, with your recovery code.</li>
+        <li><strong>What it deletes.</strong> It keeps the 7 newest automatic files in that folder and deletes older ones. To do that, it reads the names of the files in the folder. It never deletes a backup you made by hand, or anything else.</li>
+        <li><strong>What it keeps on your phone,</strong> in secure storage: a backup key made from your recovery code, with the values used to make it. The folder you picked, and Android's permission to keep using it. Whether automatic backup is on. The date of the last attempt, the date and time of the last successful backup, and a count of failures in a row. <strong>The recovery code itself is not stored.</strong></li>
+        <li><strong>The backup key.</strong> It locks each automatic backup, so the app does not ask for your code every day. It could also open the automatic backups it locked. It stays in your phone's secure storage, and the app never uses it to open anything. It does not open backups you made by hand.</li>
+      </ul>
+      <p>The app still uses no network. If the folder you picked syncs to a cloud service, that service uploads the files, under its own policies.</p>
+      <p><strong>What stays behind.</strong> Turning automatic backup off, or erasing the app's data, removes everything in the list above from your phone. <strong>The backup files stay in the folder until you delete them.</strong> Android's permission for that folder lasts until you revoke it or remove the app.</p>
+      <p><strong>After a new recovery code.</strong> The backup key is deleted, and automatic backup stops until you set it up again. Files made before the change still need the old code.</p>
     </div>
 
     <div class="flow">
@@ -284,7 +297,7 @@
     <p>The app includes an erase function that removes your records from the device. Uninstalling the
     app also removes its database.</p>
     <p>Because we never hold a copy, <strong>there is nothing for you to ask us to delete</strong>, and
-    no request process to go through. When it is gone from your phone, it is gone.</p>
+    no request process to go through. Backup files and exports you saved are not removed by erasing or uninstalling, including automatic backups in the folder you picked. Delete those where you saved them. Once the vault and your own copies are gone, it is gone.</p>
 
     <h2>Your rights</h2>
     <p>Privacy law generally gives you the right to access, correct, export or delete the personal information a company holds about you. We hold none. No account, no profile, no mailing list, and no copy of your records. So there is nothing for us to disclose or erase.</p>

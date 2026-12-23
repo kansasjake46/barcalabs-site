@@ -111,7 +111,8 @@
         <tr><td>Key storage</td><td>The PIN-locked key, with its salt, lives in your phone's secure storage: the Keychain on iOS, the Keystore on Android. Nowhere else.</td></tr>
         <tr><td>Face ID and fingerprint</td><td>Add no new key. They unlock the same key that already protects your vault, kept in secure storage behind your phone's own biometric check.</td></tr>
         <tr><td>Recovery code</td><td>25 characters in Crockford Base32, 125 bits of entropy, from a cryptographically secure random source.</td></tr>
-        <tr><td>Backup file</td><td>Encrypted with its own random 256-bit key, not your vault's key. That key is wrapped with AES-256-GCM under a key derived from your recovery code: PBKDF2-HMAC-SHA256, 100,000 iterations. The app keeps no copy of the file.</td></tr>
+        <tr><td>Backup file</td><td>Encrypted with its own random 256-bit key, not your vault's key. That key is wrapped with AES-256-GCM under a key derived from your recovery code: PBKDF2-HMAC-SHA256, 100,000 iterations. The app keeps no copy of a backup you make by hand.</td></tr>
+        <tr><td>Automatic backup (Android)</td><td>Off unless you turn it on. Each file is encrypted the same way as a backup made by hand, with its own random key. So the app can lock a backup without asking for your code each day, the key derived from your recovery code is kept in the Keystore, with its salt and iteration count. The code itself is not stored. The 7 newest automatic files are kept in the folder you picked, and older ones are deleted. The <a href="/privacy">privacy policy</a> lists the rest.</td></tr>
         <tr><td>Third-party code</td><td>Expo and React Native libraries for the database, encryption, secure storage, Face ID, files, sharing and the clipboard. No analytics, crash-reporting or advertising SDKs.</td></tr>
         <tr><td>Network</td><td>Expo's update check, Apple's or Google's purchase system, and Polar if you connect it. The <a href="/privacy">privacy policy</a> lists what each one sends.</td></tr>
       </tbody>
@@ -153,7 +154,7 @@
     new phone without one, your vault will not be on it, and nobody can get it back, including
     us.</p>
 
-    <p>The <strong>backup file</strong> is an encrypted copy of your whole vault. <strong>Your recovery code is the only key to it.</strong> We hold no copy of that code, and nothing else opens the file. Without the code, nobody can open the backup, including us. On the new phone, you pick the file, enter your recovery code and set a new PIN. Your old PIN does not come across. Before anything is restored, the app shows you when the backup was made, so you can tell an old copy from a recent one.</p>
+    <p>The <strong>backup file</strong> is an encrypted copy of your whole vault. <strong>Your recovery code is the only way you can open it.</strong> We hold no copy of that code. Without the code, you cannot open the backup, and neither can we. On the new phone, you pick the file, enter your recovery code and set a new PIN. Your old PIN does not come across. Before anything is restored, the app shows you when the backup was made, so you can tell an old copy from a recent one.</p>
 
     <p>Everything in the vault comes back. That includes what you take, doses and schedules, labs, weight and blood pressure, training, cycle, notes and wearable readings. It also includes the app's own records, like your reminders and which cards you have seen. Two things stay behind. <strong>Your PIN</strong>, which is why you set a new one. And <strong>your purchase</strong>, which belongs to your app store account and comes back through Apple or Google.</p>
 
@@ -175,12 +176,11 @@
 
     <ul>
       <li><strong>Your phone's own backups.</strong> On iPhone, the vault is left out of iCloud and computer backups. On Android, a Google backup can hold the encrypted vault file but never a key to open it. A phone backup will not save your records on either platform. Only the app's backup file does.</li>
-      <li><strong>Your recovery code.</strong> It opens your vault after a forgotten PIN, and it is the only key to a backup file. Someone with both your backup file and your code could open your vault. Guard the code like your PIN, and keep it apart from the file.</li>
+      <li><strong>Your recovery code.</strong> It opens your vault after a forgotten PIN, and it is the only way you can open a backup file. Someone with both your backup file and your code could open your vault. Guard the code like your PIN, and keep it apart from the file.</li>
       <li><strong>An unlocked device in someone else's hands.</strong> With your phone and your PIN or
       biometric, the app shows them your records exactly as it shows you. No encryption scheme helps
       here.</li>
-      <li><strong>A jailbroken or rooted device.</strong> Keychain and Keystore isolation can
-      potentially be defeated where the operating system's protections have been removed.</li>
+      <li><strong>A jailbroken or rooted device.</strong> Keychain and Keystore isolation can potentially be defeated where the operating system's protections have been removed. On Android with automatic backup on, that storage also holds the key that locks your automatic backups.</li>
       <li><strong>A backup file plus your recovery code.</strong> Together, they open your vault on any phone. Keep them apart. A backup stored next to its code protects nobody.</li>
       <li><strong>Anything you export.</strong> An export is not encrypted, and once a copy leaves
       the app it is governed by wherever you put it. See below.</li>
@@ -200,7 +200,7 @@
 
     <ul>
       <li><strong>A backup is encrypted, and it is always a file.</strong> It is a copy of the vault
-      itself, and your recovery code is the only key. Someone who finds it without the code has a
+      itself, and your recovery code is the only way you can open it. Someone who finds it without the code has a
       file they cannot open.</li>
       <li><strong>An export is not encrypted.</strong> It is your record in a form made to be read, and <strong>anyone who can open it can read all of it.</strong> That is the point. You take it to a doctor, or to an AI you want to ask questions. It is also the risk.</li>
     </ul>
@@ -209,7 +209,7 @@
     clipboard</strong> for you to paste. The spreadsheet is <strong>saved as a file</strong> and
     handed to your phone’s share sheet, so it goes wherever you send it.</p>
 
-    <p>You start all of it, and the app keeps no copy. It hands the file over and deletes its own. Where it goes next, whether a cloud drive, an email or a chat, is up to you and out of our reach. Nothing we do can protect a copy you have handed to someone else. That is the trade-off for being able to take your data anywhere.</p>
+    <p>You start every export, and the app keeps no copy of it. It hands the file over and deletes its own. Where it goes next, whether a cloud drive, an email or a chat, is up to you and out of our reach. Nothing we do can protect a copy you have handed to someone else. That is the trade-off for being able to take your data anywhere.</p>
 
   </main>
 
